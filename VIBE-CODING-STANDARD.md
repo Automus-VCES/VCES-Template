@@ -181,6 +181,14 @@ Security MUST be considered throughout design, implementation, review, and opera
 - The [Security Standards Mapping](docs/SECURITY-STANDARDS-MAPPING.md) is an informative crosswalk to established references, not a blanket requirement to implement every control in every project.
 - The [Secure Vibe Coding Checklist](templates/SECURE-VIBE-CODING-CHECKLIST.md) provides a practical adoption aid; it does not replace project-specific threat analysis or verification.
 
+### 6.7 Security evidence and control integrity
+
+- Security audits MUST trace relevant untrusted inputs through validation, identity, authorization, transformations, state changes, and final effects, including alternate paths where material. Findings MUST demonstrate the affected trust boundary, attacker capability, security control, and concrete impact; suspicious code alone is insufficient.
+- Findings MUST distinguish confirmed vulnerabilities, unresolved hypotheses or assumptions, and disproven claims. Severity MUST reflect demonstrated impact and realistic exploitability. Where practical, significant findings SHOULD undergo independent verification. Audit reports MUST identify material checks not performed and unavailable evidence; absence of findings is not proof of security.
+- Agents MUST NOT assume a security control is effective based only on documentation, intended design, frontend behavior, successful builds, or the presence of a library/tool. Verify relevant implementation, configuration, and behavior where possible, and label unverifiable controls clearly.
+- Agents MUST NOT silently weaken, bypass, remove, disable, or replace existing security controls, tests, access restrictions, validation, monitoring, or deployment protections to make a task succeed. Security-impacting changes MUST be identified, justified, assessed, and verified; unnecessary weakening MUST be rejected.
+- Confirmed vulnerabilities MUST be remediated at the smallest effective root cause and verified against the original failure and relevant regression paths where practical. A fix is not verified solely because code changed, a scanner stopped reporting, or a test passed without checking the affected boundary.
+
 ## 7. Data integrity, backup, and recovery
 
 Projects that store/process data MUST define data ownership/classification/retention, consistency rules, migration and rollback strategy, backup scope/frequency/access/retention, and recovery objectives proportionate to impact. Test migrations against representative data. Destructive data operations require explicit authorization and a verified recovery plan. A backup is not proven until restore has been tested.
