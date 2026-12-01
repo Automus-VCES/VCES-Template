@@ -118,6 +118,8 @@ Tiny cosmetic changes MAY use a proportionate self-check. Backend-only changes a
 
 Before modifying an existing repository, inspect the Git branch and working tree, repository structure, project instructions, README and relevant architecture docs, stack and dependencies, build/test commands, CI/CD, deployment, data boundaries, and affected implementation/call sites. Do not assume the working tree is clean or documentation is current.
 
+Before making changes, reconcile the requested outcome with the actual implementation, approved project decisions, constraints, and observed behavior. Treat documentation as evidence to verify against the code and runtime, not unquestionable truth. Identify conflicts, outdated information, assumptions, and unknowns; investigate material discrepancies before proceeding. Preserve established architecture and behavior unless a change is necessary and authorized.
+
 ### 4.2 Assess and plan
 
 For material work, define the objective, scope, current behavior, root cause, affected interfaces/data, risks, acceptance criteria, verification commands, approval points, and rollback considerations. Routine low-risk changes may use a short plan; broad refactors, migrations, security-sensitive work, and production changes need explicit plans and review.
@@ -182,6 +184,8 @@ Security MUST be considered throughout design, implementation, review, and opera
 ## 7. Data integrity, backup, and recovery
 
 Projects that store/process data MUST define data ownership/classification/retention, consistency rules, migration and rollback strategy, backup scope/frequency/access/retention, and recovery objectives proportionate to impact. Test migrations against representative data. Destructive data operations require explicit authorization and a verified recovery plan. A backup is not proven until restore has been tested.
+
+AI-assisted implementations MUST distinguish real, verified data from synthetic, demo, test, inferred, or unavailable data. MUST NOT fabricate business records, analytics, API results, transaction outcomes, or operational status and present them as real. Mock data and simulated integrations MUST be clearly identified. When data is unavailable or unverified, represent that state honestly rather than substituting invented values; handle loading, empty, error, and unavailable states appropriately.
 
 ## 8. Performance and reliability
 
