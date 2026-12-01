@@ -1,98 +1,69 @@
 # Project Engineering Standard
 
-> Optional project document. Copy to the repository root as `PROJECT-STANDARD.md` only if project-specific requirements need a durable home. Replace prompts, keep relevant sections, and delete or mark irrelevant sections N/A with a short reason. Do not weaken VCES without an approved exception.
+> Optional project document. Copy to the repository root as `PROJECT-STANDARD.md` only when project-specific requirements need a durable home. Keep only information that is not already clear from the code, README, agent instructions, configuration, or existing architecture documents. Do not duplicate VCES requirements or weaken them.
 
 ## 1. Identity and scope
 - Project / repository:
 - Purpose and supported users:
 - Accountable owner:
-- Risk level: [low / moderate / high / critical]
-- Adopted VCES version and level: [Basic / Standard / Production]
+- Adopted VCES version and assurance level:
+- Risk level and rationale:
 - Supported platforms and compatibility commitments:
 - Explicit non-goals:
 
-## 2. Technology baseline
+## 2. Technology and operational baseline
 
-| Area | Choice | Version / constraint |
+| Area | Choice | Version / constraint / command |
 |---|---|---|
-| Language | | |
-| Runtime / framework | | |
+| Language / runtime | | |
+| Framework | | |
 | Database / storage | | |
 | Package manager | | |
-| Build / packaging | | |
+| Build / test | | |
 | Hosting / deployment | | |
 
-## 3. Engineering level and simplicity
-- Selected level: [Basic / Standard / Production]
-- Why this level fits the app's impact, exposure, and data sensitivity:
-- Explicit complexity to avoid:
-- Additional controls required by actual risks:
+Record actual commands and environment assumptions that an agent cannot reliably infer from the repository.
 
-Start with the simplest maintainable design. Do not add architecture layers, dependencies, services, or process steps for hypothetical future needs. Mark genuinely irrelevant controls N/A with a short reason; do not treat missing evidence as N/A.
+## 3. Project architecture and constraints
 
-## 4. Architecture and boundaries
-Describe only architecture, module responsibilities, dependency direction, external services, trust boundaries, data ownership, and constraints that need recording. Link to architecture docs or ADRs if maintained.
+Describe only project-specific module responsibilities, data ownership, trust boundaries, external services, integration constraints, and consequential design decisions. Link to existing architecture documents or ADRs; do not restate general architecture guidance.
 
-## 5. Coding conventions
-- Formatting:
-- Lint:
-- Type/static analysis:
-- Error handling and logging:
-- Dependency policy:
-- Generated files and runtime data:
+## 4. Project-specific security and privacy
 
-## 6. Testing strategy
+Record risks and controls that are specific to this application's domain, data, integrations, deployment, or threat model. The VCES Standard defines the baseline; consult only relevant security skills for implementation detail.
 
-| Test type | Tool / command | Required scope |
-|---|---|---|
-| Unit | | |
-| Integration | | |
-| Regression | | |
-| Acceptance / E2E | | |
-| Security | | |
-| Performance | | |
-| Build / package | | |
+- Sensitive data and classification:
+- Critical assets and trust boundaries:
+- Project-specific abuse cases and threat scenarios:
+- Authorization model, roles, tenant boundaries, or exceptional access rules:
+- External integrations, webhooks, imports, or AI/tool permissions:
+- Upload, URL-fetch, or network-egress constraints, if applicable:
+- Secret-management locations and rotation ownership:
+- Hosting/network restrictions and privileged services:
+- Retention, deletion, audit, and recovery obligations:
+- Required negative security tests:
+- Incident owner and escalation path:
 
-Define only the critical journeys, failure scenarios, test data policy, and environment requirements that matter.
+Do not copy generic security checklists here. Record the project's actual decisions, constraints, owners, and unresolved risks.
 
-## 7. Security and privacy
+## 5. Data integrity and recovery
 
-Document applicable controls for the project's exposure, data, and impact. Mark N/A with a reason; do not leave material risks implicit.
+For important stored data, record project-specific migration constraints, backup/restore ownership, recovery objectives, destructive-operation approvals, and rollback dependencies. Link to operational procedures where they already exist.
 
-- Authentication and authorization: server-side enforcement, object/action/tenant boundaries, entitlement checks, admin access.
-- Trust boundaries and abuse cases: public APIs, webhooks, imports, external integrations, AI-generated code.
-- Input/output and database safety: validation, encoding, parameterized queries, safe process invocation.
-- File handling: allowed formats, content validation, size limits, storage isolation, non-executable upload paths.
-- URL fetching/SSRF: destination allowlist, private/loopback/link-local/metadata blocking, redirect/DNS rebinding controls, egress limits.
-- Secrets: approved storage, scope/rotation, scanning, prohibited locations (source, prompts, logs, browser bundles, artifacts).
-- Infrastructure/runtime: public ports, database/cache/admin isolation, TLS/session/debug settings, least privilege.
-- Dependencies and supply chain: lockfiles, provenance, vulnerability scanning, update policy.
-- Data privacy: classification, minimization, retention, access, encryption, audit logging.
-- Threat model and required negative security tests.
-- Incident response, exposure notification, credential revocation, and remediation owner.
+## 6. Agent operating boundaries
 
-Use the [Secure Vibe Coding Checklist](SECURE-VIBE-CODING-CHECKLIST.md) if a focused security review checklist is useful; it is not mandatory for every project.
+- Protected paths, data, or environments:
+- Actions requiring human approval:
+- Permitted development/test actions:
+- Project-specific conventions not discoverable from code:
+- Required verification commands or unavailable environments:
 
-## 8. Data integrity and recovery
-If the project stores important data, document schemas, migrations, backup scope/schedule/retention, restore verification, recovery objectives, destructive-operation approval, and rollback.
+VCES defines general agent behavior and approval principles. Add only constraints that differ for this project.
 
-## 9. Performance and reliability
-Record workload, baselines, resource limits, database/query expectations, timeouts/retries/concurrency, monitoring, and recovery expectations only as needed.
+## 7. Exceptions and accepted risks
 
-## 10. Git and review
-Define branch/commit/review conventions only if the team needs them.
+Record only approved project-specific exceptions or risks requiring follow-up.
 
-## 11. CI/CD and deployment
-Document workflows, required checks, artifact retention, environment promotion, approvals, health checks, and rollback when applicable.
-
-## 12. AI agent constraints
-Define instruction files, autonomous actions, approval-required actions, protected paths/data, required validation commands, and documentation expectations.
-
-## 13. Definition of Done
-Acceptance criteria satisfied; relevant checks actually run; final diff reviewed; necessary docs updated; remaining risks/blockers reported.
-
-## 14. Approved exceptions
-
-| Requirement | Rationale | Compensating control | Approver | Review / expiry |
+| Requirement / risk | Scope and rationale | Compensating control | Approver / owner | Review / expiry |
 |---|---|---|---|---|
 | | | | | |
