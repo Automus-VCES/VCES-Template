@@ -4,7 +4,10 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 
 ## [Unreleased]
 
-No unreleased changes.
+### Changed
+- Reduce duplicated repository policy in agent instructions; retain repository-specific navigation, skill selection, and maintenance constraints.
+- Refocus optional project-standard and security-review templates on project-specific decisions, control applicability, and evidence rather than repeating baseline VCES requirements.
+- Remove obsolete historical implementation plans and automation design notes that conflict with the current Markdown-first repository direction.
 
 ## [1.0.0] - 2026-11-20
 
