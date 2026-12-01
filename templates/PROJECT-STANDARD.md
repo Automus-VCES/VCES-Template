@@ -1,6 +1,6 @@
 # Project Engineering Standard
 
-> Optional project document. Copy to the repository root as `PROJECT-STANDARD.md` only when project-specific requirements need a durable home. Keep only information that is not already clear from the code, README, agent instructions, configuration, or existing architecture documents. Do not duplicate VCES requirements or weaken them.
+> Optional project document. Copy to the repository root as `PROJECT-STANDARD.md` only when project-specific requirements need a durable home. Keep information not already clear from code, README, agent instructions, configuration, or existing architecture docs. Do not duplicate VCES requirements or weaken them.
 
 ## 1. Identity and scope
 - Project / repository:
@@ -22,47 +22,65 @@
 | Build / test | | |
 | Hosting / deployment | | |
 
-Record actual commands and environment assumptions that an agent cannot reliably infer from the repository.
+Record actual commands and environment assumptions agents cannot reliably infer.
 
 ## 3. Project architecture and constraints
-
-Describe only project-specific module responsibilities, data ownership, trust boundaries, external services, integration constraints, and consequential design decisions. Link to existing architecture documents or ADRs; do not restate general architecture guidance.
+Record project-specific module responsibilities, data ownership, trust boundaries, external services, integration constraints, and consequential decisions. Link to architecture docs/ADRs instead of repeating them.
 
 ## 4. Project-specific security and privacy
-
-Record risks and controls that are specific to this application's domain, data, integrations, deployment, or threat model. The VCES Standard defines the baseline; consult only relevant security skills for implementation detail.
-
+Record only risks and controls specific to the project's domain, data, integrations, deployment, or threat model.
 - Sensitive data and classification:
 - Critical assets and trust boundaries:
-- Project-specific abuse cases and threat scenarios:
-- Authorization model, roles, tenant boundaries, or exceptional access rules:
+- Project-specific abuse cases:
+- Authorization model, roles, tenant boundaries, or exceptional access:
 - External integrations, webhooks, imports, or AI/tool permissions:
-- Upload, URL-fetch, or network-egress constraints, if applicable:
-- Secret-management locations and rotation ownership:
+- Upload, URL-fetch, or egress constraints:
+- Secret-management locations and rotation owner:
 - Hosting/network restrictions and privileged services:
 - Retention, deletion, audit, and recovery obligations:
 - Required negative security tests:
 - Incident owner and escalation path:
 
-Do not copy generic security checklists here. Record the project's actual decisions, constraints, owners, and unresolved risks.
+## 5. Testing and critical user journeys
 
-## 5. Data integrity and recovery
+| Test / journey | Tool or command | Expected outcome / required coverage |
+|---|---|---|
+| Critical user journey | | |
+| Unit | | |
+| Integration | | |
+| Regression | | |
+| Acceptance / E2E | | |
+| Security | | |
+| Performance | | |
+| Build / package | | |
 
-For important stored data, record project-specific migration constraints, backup/restore ownership, recovery objectives, destructive-operation approvals, and rollback dependencies. Link to operational procedures where they already exist.
+Record project-specific test data, fixtures, environment, and known gaps.
 
-## 6. Agent operating boundaries
+## 6. Coding and quality conventions
+- Formatting / lint / type checks:
+- Error handling and logging:
+- Performance / reliability expectations:
+- Dependency policy:
+- Generated files and runtime data:
 
+## 7. Deployment and operations
+- Deploy / release commands and environment assumptions:
+- Health checks / monitoring:
+- Migration and rollback procedure:
+- Backup / restore and recovery requirements:
+- Operational limitations or owners:
+
+## 8. Agent operating boundaries
 - Protected paths, data, or environments:
 - Actions requiring human approval:
 - Permitted development/test actions:
 - Project-specific conventions not discoverable from code:
 - Required verification commands or unavailable environments:
 
-VCES defines general agent behavior and approval principles. Add only constraints that differ for this project.
+## 9. Definition of Done
+Project-specific acceptance criteria, required evidence, critical journeys verified, docs updated, deployment/rollback readiness where applicable, and remaining risks reported.
 
-## 7. Exceptions and accepted risks
-
-Record only approved project-specific exceptions or risks requiring follow-up.
+## 10. Exceptions and accepted risks
 
 | Requirement / risk | Scope and rationale | Compensating control | Approver / owner | Review / expiry |
 |---|---|---|---|---|
