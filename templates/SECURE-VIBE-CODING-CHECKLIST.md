@@ -1,46 +1,29 @@
-# Secure Vibe Coding Review Record
+# Secure Vibe Coding Checklist
 
-> Optional, risk-based evidence record for security-sensitive work. It complements the VCES Standard; it is not a second security standard, implementation guide, or security certification. Use relevant domain security skills for detailed controls. Do not complete every row mechanically.
+> Optional, risk-based review aid for security-sensitive work. Complements the VCES Standard; it is not a certification or replacement for domain security skills. Skip irrelevant items with a reason, and record evidence.
 
-## 1. Review scope
+## 1. Scope and trust boundaries
+- [ ] Identify sensitive assets/data, users, trust boundaries, externally reachable components, and applicable abuse cases.
+- [ ] Confirm project constraints, deployment context, and approval boundaries.
 
-- Project / change:
-- Reviewer / date:
-- Environment and deployment context:
-- Assets and sensitive data in scope:
-- External exposure and trust boundaries:
-- Relevant VCES assurance level:
-- Review limitations:
+## 2. Implementation controls
+- [ ] Verify server-side authentication and object/action/tenant authorization; test permitted and denied access.
+- [ ] Validate untrusted input; check injection, unsafe output, database queries, and process invocation.
+- [ ] Review uploads for authorization, size/type/content, storage isolation, and non-executable handling.
+- [ ] Review URL fetching/SSRF restrictions, redirects, DNS resolution, and egress controls where applicable.
+- [ ] Keep secrets out of source, prompts, logs, browser bundles, and artifacts; review dependency provenance and vulnerabilities.
+- [ ] Verify public exposure, least privilege, TLS/session/debug settings, and isolation of databases, caches, queues, and admin interfaces.
+- [ ] Review privacy, data minimization, retention, deletion, and audit requirements.
 
-## 2. Control applicability and evidence
+## 3. Verification and recovery
+- [ ] Run relevant negative security tests, regression checks, scans, and build; clearly record checks not run.
+- [ ] Verify data migrations, backup/restore, rollback, and recovery readiness where applicable.
+- [ ] Review the complete diff and resolve release-blocking findings; document authorized disposition for remaining risks.
 
-For each relevant area, record the project-specific control or risk, evidence inspected, and outcome. Use **Pass**, **Fail**, **N/A** (with reason), **Not run**, or **Blocked**. Missing evidence is not N/A.
+## 4. Evidence record
 
-| Area | Project-specific risk / control | Evidence or test | Result | Owner / follow-up |
-|---|---|---|---|---|
-| Identity and authorization | | | | |
-| Input, output, injection, and file handling | | | | |
-| APIs, integrations, webhooks, and business logic | | | | |
-| Sensitive data, privacy, and database access | | | | |
-| Secrets and dependency / supply-chain integrity | | | | |
-| Hosting, network exposure, and runtime configuration | | | | |
-| AI agents, tools, and external content (if applicable) | | | | |
-| Backups, recovery, and incident readiness | | | | |
+| Control / finding | Result (Pass / Fail / N/A / Not run / Blocked) | Evidence or reason | Owner / follow-up |
+|---|---|---|---|
+| | | | |
 
-## 3. Findings and disposition
-
-| Finding / evidence | Severity | Impact | Remediation or accepted-risk decision | Owner / due date / status |
-|---|---|---|---|---|
-| | | | | |
-
-Resolve release-blocking findings according to the canonical VCES Standard. Record any authorized exception, compensating controls, approver, and review/expiry date.
-
-## 4. Verification summary
-
-- Checks actually run:
-- Checks not run or blocked, with reasons:
-- Runtime / deployment evidence inspected:
-- Residual risks:
-- Final disposition:
-
-A passing checklist or scan does not prove that an application is secure. Report the actual scope and evidence, and do not represent unrun checks as passed.
+Do not claim security from a checklist or scan alone. Record actual scope, evidence, limitations, and residual risks.
