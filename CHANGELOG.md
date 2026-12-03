@@ -49,4 +49,4 @@ Personal-use release. This release consolidates the initial baseline (first publ
 
 ### Release note
 - Designated for personal use. No open-source or other reuse license is granted by this designation.
-- Real-world Build/Audit trial remains pending and is not represented as completed.
+- Application-specific validation reports and proof-project records are maintained with their respective projects, not in the VCES repository.
