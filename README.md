@@ -83,6 +83,6 @@ VCES does not prescribe a programming language, framework, hosting provider, arc
 
 This is a personal project release, not a public/open-source licensing grant. No license has been selected; see [LICENSE](LICENSE).
 
-## Validation status
+## Validation records
 
-The release is documented and versioned in the repository. A real-world Build/Audit trial remains the next practical validation step; no claim is made that such a trial has already passed.
+Application-specific validation reports and proof-project records belong with their respective projects. They are not maintained in the VCES repository.
