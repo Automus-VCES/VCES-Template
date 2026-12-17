@@ -4,6 +4,9 @@ All notable changes are recorded here. VCES uses Semantic Versioning for normati
 
 ## [Unreleased]
 
+### Added
+- Add optional OSV-Scanner guidance for adopter projects, including local dependency scans, GitHub Actions reusable-workflow examples, least-privilege permissions, SHA pinning, and vulnerability triage. No scanner or automation is required in the VCES repository.
+
 ### Changed
 - Reduce duplicated repository policy in agent instructions; retain repository-specific navigation, skill selection, and maintenance constraints.
 - Refocus optional project-standard and security-review templates on project-specific decisions, control applicability, and evidence while retaining useful project testing, operational, and actionable security prompts.
